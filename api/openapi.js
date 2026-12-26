@@ -17,6 +17,7 @@ export default function handler(req, res) {
         "Deterministic JSON dataset QA auditing, SSRF-safe live HTTPS endpoint probing, and honeypot-filtered AI agent bounty feeds gated by x402 Base USDC micropayments.",
       contact: {
         name: "EIP Agent Tools",
+        email: "mincender.1@gmail.com",
         url: "https://github.com/Sir1usZ/eip-x402-tools"
       },
       "x-guidance":
