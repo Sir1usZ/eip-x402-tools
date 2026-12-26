@@ -53,11 +53,9 @@ export default function handler(req, res) {
           "x-payment-info": {
             protocols: [{ x402: {} }],
             price: {
-              fixed: {
-                mode: "fixed",
-                currency: "USD",
-                amount: "0.01"
-              }
+              mode: "fixed",
+              currency: "USD",
+              amount: "0.01"
             }
           }
         }
@@ -91,11 +89,9 @@ export default function handler(req, res) {
           "x-payment-info": {
             protocols: [{ x402: {} }],
             price: {
-              fixed: {
-                mode: "fixed",
-                currency: "USD",
-                amount: "0.01"
-              }
+              mode: "fixed",
+              currency: "USD",
+              amount: "0.01"
             }
           }
         }
@@ -129,11 +125,9 @@ export default function handler(req, res) {
           "x-payment-info": {
             protocols: [{ x402: {} }],
             price: {
-              fixed: {
-                mode: "fixed",
-                currency: "USD",
-                amount: "0.02"
-              }
+              mode: "fixed",
+              currency: "USD",
+              amount: "0.02"
             }
           }
         }

@@ -2,6 +2,8 @@
   "version": 2,
   "rewrites": [
     { "source": "/", "destination": "/api/index" },
+    { "source": "/favicon.ico", "destination": "/api/favicon" },
+    { "source": "/favicon.svg", "destination": "/api/favicon" },
     { "source": "/openapi.json", "destination": "/api/openapi" },
     { "source": "/.well-known/openapi.json", "destination": "/api/openapi" },
     { "source": "/.well-known/x402", "destination": "/api/well-known-x402" },
