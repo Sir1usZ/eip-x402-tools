@@ -1,4 +1,4 @@
-import { BASE_USDC, PAY_TO, setCors } from "../lib/x402.js";
+import { BASE_USDC, FACILITATOR_URL, PAY_TO, setCors } from "../lib/x402.js";
 
 export default function handler(req, res) {
   setCors(res);
@@ -11,6 +11,7 @@ export default function handler(req, res) {
     service: "EIP Deterministic QA & Agent Utility APIs (x402)",
     x402Version: 1,
     network: "base",
+    facilitator: FACILITATOR_URL,
     asset: BASE_USDC,
     payTo: PAY_TO,
     endpoints: [
