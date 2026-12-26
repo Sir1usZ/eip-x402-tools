@@ -1,0 +1,10 @@
+{
+  "name": "eip-x402-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic x402 pay-per-call developer & QA micro-APIs settling directly in Base USDC.",
+  "scripts": {
+    "test": "node test_local.mjs"
+  }
+}
