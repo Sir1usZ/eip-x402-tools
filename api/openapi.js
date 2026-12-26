@@ -132,6 +132,114 @@ export default function handler(req, res) {
             }
           }
         }
+      },
+      "/api/extract-markdown": {
+        post: {
+          operationId: "extractWebpageMarkdown",
+          summary: "Convert a public HTTPS webpage into clean LLM-ready Markdown, metadata, OpenGraph, and links",
+          description:
+            "SSRF-safe HTML-to-Markdown extractor for autonomous agents: strips scripts/styles, extracts title, meta description, og:image, word count, up to 40 outbound links, and clean Markdown text.",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/CheckUrlRequest" }
+              }
+            }
+          },
+          responses: {
+            "200": {
+              description: "Extracted Markdown and page metadata",
+              content: {
+                "application/json": {
+                  schema: { $ref: "#/components/schemas/ExtractMarkdownResponse" }
+                }
+              }
+            },
+            "400": { description: "Invalid or unsafe URL" },
+            "402": { description: "Payment Required ($0.02 USDC on Base via x402)" }
+          },
+          "x-payment-info": {
+            protocols: [{ x402: {} }],
+            price: {
+              mode: "fixed",
+              currency: "USD",
+              amount: "0.02"
+            }
+          }
+        }
+      },
+      "/api/base-preflight": {
+        post: {
+          operationId: "preflightBaseMainnetAddress",
+          summary: "Inspect a Base mainnet (eip155:8453) address or smart contract for ETH/USDC balance, bytecode, nonce, and gas",
+          description:
+            "Queries live Base mainnet RPC for an EVM address and returns ETH balance, Base USDC balance (decimal & atomic), smart-contract bytecode presence, transaction nonce, and live gas price in gwei.",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/BasePreflightRequest" }
+              }
+            }
+          },
+          responses: {
+            "200": {
+              description: "Live Base mainnet preflight report",
+              content: {
+                "application/json": {
+                  schema: { $ref: "#/components/schemas/BasePreflightResponse" }
+                }
+              }
+            },
+            "400": { description: "Invalid EVM address" },
+            "402": { description: "Payment Required ($0.01 USDC on Base via x402)" }
+          },
+          "x-payment-info": {
+            protocols: [{ x402: {} }],
+            price: {
+              mode: "fixed",
+              currency: "USD",
+              amount: "0.01"
+            }
+          }
+        }
+      },
+      "/api/security-headers": {
+        post: {
+          operationId: "auditHttpsSecurityHeaders",
+          summary: "Audit a public HTTPS domain for security headers (HSTS, CSP, X-Frame-Options, nosniff, CORS) and assign grade A+..F",
+          description:
+            "Executes an SSRF-safe live HTTPS fetch and grades security headers (HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy), unsafe CORS combinations, and server header leaks.",
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/CheckUrlRequest" }
+              }
+            }
+          },
+          responses: {
+            "200": {
+              description: "HTTPS security header audit report",
+              content: {
+                "application/json": {
+                  schema: { $ref: "#/components/schemas/SecurityHeadersResponse" }
+                }
+              }
+            },
+            "400": { description: "Invalid or unsafe URL" },
+            "402": { description: "Payment Required ($0.01 USDC on Base via x402)" }
+          },
+          "x-payment-info": {
+            protocols: [{ x402: {} }],
+            price: {
+              mode: "fixed",
+              currency: "USD",
+              amount: "0.01"
+            }
+          }
+        }
       }
     },
     components: {
@@ -227,6 +335,72 @@ export default function handler(req, res) {
                   gated: { type: "boolean" },
                   title: { type: "string" }
                 }
+              }
+            }
+          }
+        },
+        ExtractMarkdownResponse: {
+          type: "object",
+          properties: {
+            paid: { type: "boolean" },
+            httpStatus: { type: "integer" },
+            finalUrl: { type: "string" },
+            extractedAtUtc: { type: "string", format: "date-time" },
+            extracted: {
+              type: "object",
+              properties: {
+                url: { type: "string" },
+                title: { type: "string" },
+                description: { type: "string" },
+                wordCount: { type: "integer" },
+                outboundLinks: { type: "array", items: { type: "string" } },
+                markdown: { type: "string" }
+              }
+            }
+          }
+        },
+        BasePreflightRequest: {
+          type: "object",
+          required: ["address"],
+          properties: {
+            address: {
+              type: "string",
+              pattern: "^0x[0-9a-fA-F]{40}$",
+              description: "42-character EVM address on Base mainnet."
+            }
+          }
+        },
+        BasePreflightResponse: {
+          type: "object",
+          properties: {
+            paid: { type: "boolean" },
+            preflight: {
+              type: "object",
+              properties: {
+                chain: { type: "string" },
+                chainId: { type: "integer" },
+                address: { type: "string" },
+                isContract: { type: "boolean" },
+                ethBalance: { type: "string" },
+                usdcBalance: { type: "string" },
+                gasPriceGwei: { type: "string" }
+              }
+            }
+          }
+        },
+        SecurityHeadersResponse: {
+          type: "object",
+          properties: {
+            paid: { type: "boolean" },
+            httpStatus: { type: "integer" },
+            report: {
+              type: "object",
+              properties: {
+                finalUrl: { type: "string" },
+                score: { type: "integer" },
+                grade: { type: "string" },
+                missingHeaders: { type: "array", items: { type: "string" } },
+                warnings: { type: "array", items: { type: "string" } }
               }
             }
           }

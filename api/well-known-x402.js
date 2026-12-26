@@ -11,7 +11,10 @@ export default function handler(req, res) {
     resources: [
       `${base}/api/audit-json`,
       `${base}/api/check-url`,
-      `${base}/api/bounty-feed`
+      `${base}/api/bounty-feed`,
+      `${base}/api/extract-markdown`,
+      `${base}/api/base-preflight`,
+      `${base}/api/security-headers`
     ]
   });
 }
